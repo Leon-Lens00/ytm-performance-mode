@@ -2,7 +2,7 @@
 
 ## Baseline
 
-- Scope autorizado: `C:\Users\Leon\Documents\others\ytm-performance-mode`.
+- Scope autorizado: la carpeta del proyecto.
 - `Test-Path` devolvió `false`: el directorio no existía.
 - No había suite ni build que ejecutar. No se leyó, modificó ni revirtió `youtube-music-portraits`.
 

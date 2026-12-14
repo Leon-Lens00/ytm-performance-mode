@@ -1,5 +1,9 @@
 # YTM Performance Mode
 
+**Tecnologías:** TypeScript, esbuild, Vitest · **Tests:** 21 · **Permisos:** solo `storage`
+
+<img src="docs/capturas/popup.png" alt="Popup con modos y métricas" width="300">
+
 Extensión Chromium Manifest V3 local para medir y reducir parte del costo de renderizado de **Likes (`list=LM`) y playlists largas** en `https://music.youtube.com/*`. Prioriza confiabilidad: DOM/CSS-first, isolated world y protección fail-closed del reproductor oficial.
 
 ## Qué hace
@@ -20,8 +24,7 @@ Todos los datos quedan en `chrome.storage.local`. No hay telemetría remota, rec
 
 Requiere Node.js/npm actuales.
 
-```powershell
-cd C:\Users\Leon\Documents\others\ytm-performance-mode
+```bash
 npm install
 npm test
 npm run typecheck
@@ -36,7 +39,7 @@ El resultado autocontenido queda en `dist/`. El build valida el permiso `storage
 2. Abrí `brave://extensions`.
 3. Activá **Developer mode**.
 4. Elegí **Load unpacked / Cargar descomprimida**.
-5. Seleccioná `C:\Users\Leon\Documents\others\ytm-performance-mode\dist`.
+5. Seleccioná la carpeta `dist/` del proyecto.
 6. Abrí o recargá `https://music.youtube.com/playlist?list=LM`.
 7. Fijá la extensión para alternar modos y resetear métricas.
 
@@ -104,3 +107,7 @@ La evidencia TDD de esta implementación está en [`docs/tdd-evidence.md`](docs/
 ## Origen
 
 Código reconstruido el 13/12/2026 a partir del historial de desarrollo con Codex, porque no se conservó la carpeta original. Pasan el typecheck y los 21 tests. Se añadió `@types/node` para el typecheck de los tests.
+
+## Licencia
+
+[MIT](LICENSE).
