@@ -1,0 +1,23 @@
+/* Every rule is inert until the isolated content script adds project-owned classes. */
+ytmusic-playlist-shelf-renderer > #contents.ytm-pm-list > ytmusic-responsive-list-item-renderer.ytm-pm-row {
+  content-visibility: auto;
+  contain: layout style paint;
+  contain-intrinsic-block-size: auto var(--ytm-pm-intrinsic-size, 56px);
+}
+
+ytmusic-playlist-shelf-renderer > #contents.ytm-pm-list.ytm-pm-effects > ytmusic-responsive-list-item-renderer.ytm-pm-row {
+  box-shadow: none !important;
+  transition-duration: 80ms !important;
+}
+
+ytmusic-playlist-shelf-renderer > #contents.ytm-pm-list.ytm-pm-effects > ytmusic-responsive-list-item-renderer.ytm-pm-row::before,
+ytmusic-playlist-shelf-renderer > #contents.ytm-pm-list.ytm-pm-effects > ytmusic-responsive-list-item-renderer.ytm-pm-row::after {
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ytmusic-playlist-shelf-renderer > #contents.ytm-pm-list.ytm-pm-effects > ytmusic-responsive-list-item-renderer.ytm-pm-row {
+    transition-duration: 0.01ms !important;
+  }
+}

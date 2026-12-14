@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YTM Performance Mode</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">YOUTUBE MUSIC</p>
+          <h1>Performance Mode</h1>
+        </div>
+        <span class="local-badge">LOCAL</span>
+      </header>
+
+      <section aria-labelledby="mode-title">
+        <h2 id="mode-title">Modo</h2>
+        <div class="mode-control">
+          <label><input type="radio" name="mode" value="control" /><span>Control</span></label>
+          <label><input type="radio" name="mode" value="telemetry-only" /><span>Telemetría</span></label>
+          <label><input type="radio" name="mode" value="optimized" /><span>Optimizado</span></label>
+        </div>
+        <p class="hint">Telemetría replica observadores sin aplicar clases. Optimizado habilita containment.</p>
+      </section>
+
+      <section class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Configuración segura</h2>
+        <label class="switch-row" for="audio-first">
+          <span><strong>Audio-first</strong><small>Opt-in; solo en modo optimizado</small></span>
+          <input id="audio-first" type="checkbox" />
+        </label>
+        <label class="threshold-row" for="row-threshold">
+          <span><strong>Umbral de filas</strong><small>40–500 · recomendado 80+</small></span>
+          <input id="row-threshold" type="number" min="40" max="500" step="10" />
+        </label>
+      </section>
+
+      <section aria-labelledby="metrics-title">
+        <div class="section-heading">
+          <div><h2 id="metrics-title">Métricas actuales</h2><p id="sample-count">0 frames</p></div>
+          <button id="reset-metrics" type="button">Reset</button>
+        </div>
+        <dl class="metrics">
+          <div><dt>Frame gap p95 / max</dt><dd id="frame-gaps">0 ms / 0 ms</dd></div>
+          <div><dt>Slow-frame ratio</dt><dd id="slow-ratio">0%</dd></div>
+          <div><dt>Mediana calibrada</dt><dd id="refresh">0 ms</dd></div>
+          <div><dt>Long tasks / max</dt><dd id="long-work">0 / 0 ms</dd></div>
+          <div><dt>LoAF proxy / p95</dt><dd id="loaf">0 / 0 ms</dd></div>
+          <div><dt>Layout shift</dt><dd id="layout-shift">0</dd></div>
+          <div><dt>Filas optimizadas</dt><dd id="rows">0</dd></div>
+          <div><dt>Observer p95 / max</dt><dd id="observer">0 ms / 0 ms</dd></div>
+          <div><dt>Player writes denegados</dt><dd id="denied">0</dd></div>
+          <div class="diagnostic"><dt>Audio-first</dt><dd id="audio-diagnostic">disabled-or-waiting</dd></div>
+        </dl>
+      </section>
+
+      <footer id="status">Esperando una pestaña visible de YouTube Music</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

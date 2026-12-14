@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "YTM Performance Mode",
+  "version": "0.1.0",
+  "description": "Local, fail-closed diagnostics and DOM/CSS containment for long YouTube Music playlists.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "YTM Performance Mode",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["optimized.css"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ]
+}
